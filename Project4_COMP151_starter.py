@@ -1,0 +1,111 @@
+# Starter Code
+import random
+import matplotlib.pyplot as plt
+class SpaceExplorer:
+    def __init__(self, explorer_name):
+        self.explorer_name = explorer_name
+        self.discoveries = []
+        self.colors = ['red','orange','yellow','green','blue','violet']
+        self.planets = ['Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune']
+        self.objects = ['Polaris','Betelgeuse','Altair','Sirius','Io','Titan','Enceladus','Ganymede','Ceres','Eris','Chiron']
+    def display_space(self):
+        if len(self.discoveries) == 0:
+            print("Explore space first to discover objects!")
+            return
+
+        plt.figure(figsize=(12, 8))
+        ax = plt.gca()
+        ax.set_facecolor("midnightblue")
+
+        # Draw background stars first
+        for i in range(60):
+            x = random.randint(0, 100)
+            y = random.randint(0, 100)
+            plt.scatter(x, y, color="white", s=12)
+
+        # Draw the discovered space objects
+        for i in range(len(self.discoveries)):
+            x = random.randint(10, 90)
+            y = random.randint(15, 85)
+
+            color = random.choice(self.colors)
+
+            # Use much larger circles
+            size = random.randint(1800, 3500)
+
+            plt.scatter(
+                x, y,
+                s=size,
+                color=color,
+                edgecolors="white",
+                linewidths=2,
+                zorder=2
+            )
+
+            # Larger labels underneath each object
+            plt.text(
+                x, y - 12,
+                self.discoveries[i],
+                color="white",
+                ha="center",
+                fontsize=12,
+                fontweight="bold",
+                zorder=3
+            )
+
+        plt.title(
+            self.explorer_name + "'s Space Discoveries",
+            color="white",
+            fontsize=20,
+            fontweight="bold",
+            pad=20
+        )
+
+        plt.xlim(0, 100)
+        plt.ylim(0, 100)
+        plt.axis("off")
+        plt.tight_layout()
+        plt.show()
+    def explore_space(self):
+        a = random.randint(1, 2)
+        if a == 1:
+            planet = random.choice(self.planets)
+            if planet not in self.discoveries:
+                print(f"You have discovered {planet}!")
+                self.discoveries.append(planet)
+            else:
+                print(f"You went back to {planet}!")
+        elif a == 2:
+            obj = random.choice(self.objects)
+            if obj not in self.discoveries:
+                print(f"You have discovered {obj}!")
+                self.discoveries.append(obj)
+            else:
+                print(f"You went back to {obj}!")
+
+
+
+explorer = SpaceExplorer(input("Enter explorer name: "))
+running = True
+while running == True:
+    print (f"Hello, {explorer.explorer_name}! What would you like to do?"
+           f"1. Explore Space"
+           f"2. View Discoveries"
+           f"3. Display Space Scene"
+           f"4. Save and Exit")
+    choice = input("Enter your choice: ")
+    if choice == "1":
+        explorer.explore_space
+    elif choice == "2":
+        if len(explorer.discoveries) == 0:
+            print("Explore space first to discover objects!")
+        else:
+            for discovery in explorer.discoveries:
+                print(f"Discovered: {discovery}")
+    elif choice == "3":
+        explorer.display_space()
+    elif choice == "4":
+        # save game
+        running = False
+    else:
+        print("Please enter a valid choice!")
