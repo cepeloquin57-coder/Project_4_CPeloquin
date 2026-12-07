@@ -88,14 +88,24 @@ class SpaceExplorer:
 explorer = SpaceExplorer(input("Enter explorer name: "))
 running = True
 while running == True:
-    print (f"Hello, {explorer.explorer_name}! What would you like to do?"
-           f"1. Explore Space"
-           f"2. View Discoveries"
-           f"3. Display Space Scene"
+    print (f"Hello, {explorer.explorer_name}! What would you like to do?\n"
+           f"1. Explore Space\n"
+           f"2. View Discoveries\n"
+           f"3. Display Space Scene\n"
            f"4. Save and Exit")
     choice = input("Enter your choice: ")
     if choice == "1":
-        explorer.explore_space
+        going = True
+        while going == True:
+                explorer.explore_space()
+                decision = input("Do you want to explore again? (y/n): ")
+                if decision == "y":
+                    going = True
+                elif decision == "n":
+                    going = False
+                else:
+                    print("Oops! Invalid choice! Returning to menu")
+                    going = False
     elif choice == "2":
         if len(explorer.discoveries) == 0:
             print("Explore space first to discover objects!")
