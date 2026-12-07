@@ -1,6 +1,8 @@
 # Starter Code
 import random
 import matplotlib.pyplot as plt
+from pathlib import Path
+file_path = Path("space_discoveries.txt")
 class SpaceExplorer:
     def __init__(self, explorer_name):
         self.explorer_name = explorer_name
@@ -8,6 +10,11 @@ class SpaceExplorer:
         self.colors = ['red','orange','yellow','green','blue','violet']
         self.planets = ['Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune']
         self.objects = ['Polaris','Betelgeuse','Altair','Sirius','Io','Titan','Enceladus','Ganymede','Ceres','Eris','Chiron']
+    def save_discoveries(self):
+        with file_path.open('w') as file:
+            file.write(self.explorer_name)
+            for i in range(len(self.discoveries)):
+                file.write(f"\n{self.discoveries[i]}")
     def display_space(self):
         if len(self.discoveries) == 0:
             print("Explore space first to discover objects!")
@@ -15,7 +22,8 @@ class SpaceExplorer:
 
         plt.figure(figsize=(12, 8))
         ax = plt.gca()
-        ax.set_facecolor("midnightblue")
+        ax.set_facecolor("#191970")
+        plt.gcf().set_facecolor("#191970")
 
         # Draw background stars first
         for i in range(60):
@@ -84,8 +92,18 @@ class SpaceExplorer:
                 print(f"You went back to {obj}!")
 
 
-
-explorer = SpaceExplorer(input("Enter explorer name: "))
+try:
+    content = file_path.read_text().splitlines()
+    print(f"There is a pre-existing save for an explorer named {content[0]}.")
+    saved = input(f"Do you want to use {content[0]}'s save? (y/n): ")
+    if saved == "y":
+        explorer = SpaceExplorer(content[0])
+        explorer.discoveries = content[1:]
+    else:
+        "Okay! Starting new game"
+        explorer = SpaceExplorer(input("Enter explorer name: "))
+except FileNotFoundError:
+    explorer = SpaceExplorer(input("Enter explorer name: "))
 running = True
 while running == True:
     print (f"Hello, {explorer.explorer_name}! What would you like to do?\n"
@@ -115,7 +133,7 @@ while running == True:
     elif choice == "3":
         explorer.display_space()
     elif choice == "4":
-        # save game
+        explorer.save_discoveries()
         running = False
     else:
         print("Please enter a valid choice!")
