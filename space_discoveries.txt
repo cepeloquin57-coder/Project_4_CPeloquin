@@ -1,6 +1,7 @@
-Romeo
-Altair
-Neptune
-Chiron
-Io
+Caitlin
+Mercury
 Earth
+Ceres
+Venus
+Jupiter
+Sirius
